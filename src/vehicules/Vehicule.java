@@ -1,12 +1,12 @@
 package vehicules;
 import java.util.Scanner;
 public class Vehicule {
-    public String  immatriculation;
-    public String marque;
-    public String modele;
-    public int kilometrage;
-    public double tarifJournalier;
-    public boolean disponible;
+    private String  immatriculation;
+    private String marque;
+    private String modele;
+    private int kilometrage;
+    private double tarifJournalier;
+    private boolean disponible;
 
     public Vehicule() {
         System.out.println("Constructeur par défaut appelé\n");
@@ -25,7 +25,7 @@ public class Vehicule {
         Scanner sc = new Scanner(System.in);
         System.out.print("Entrez la marque : ");
         this.marque = sc.nextLine();
-        
+
         System.out.print("Entrez le modele : ");
         this.modele = sc.nextLine();
 
