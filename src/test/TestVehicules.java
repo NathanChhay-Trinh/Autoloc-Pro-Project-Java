@@ -1,4 +1,4 @@
-﻿package test;
+package test;
 
 import vehicules.Vehicule;
 import vehicules.Voiture;
