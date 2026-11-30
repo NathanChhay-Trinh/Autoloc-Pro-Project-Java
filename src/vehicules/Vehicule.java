@@ -22,7 +22,7 @@ public class Vehicule {
         afficherInfos();
     }
     public Vehicule(String immat, String marque, String modele, double tarif) {
-        System.out.println("Constructeur d'instanciation appelé\n");
+        System.out.println("Constructeur d'initialisation appelé\n");
         immatriculation = immat;
 
         Scanner sc = new Scanner(System.in);
