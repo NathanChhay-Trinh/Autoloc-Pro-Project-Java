@@ -24,14 +24,8 @@ public class Vehicule {
     public Vehicule(String immat, String marque, String modele, double tarif) {
         System.out.println("Constructeur d'initialisation appelé\n");
         immatriculation = immat;
-
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Entrez la marque : ");
-        this.marque = sc.nextLine();
-
-        System.out.print("Entrez le modele : ");
-        this.modele = sc.nextLine();
-
+        this.marque = marque;
+        this.modele = modele;
         this.tarifJournalier = tarif;
         compteurVehicules ++;
         afficherInfos();
@@ -89,7 +83,7 @@ public class Vehicule {
 
     public void rouler(int km) {
         kilometrage += km;
-        System.out.println("Après " + km + " : " + "Vehicule{... km=" + kilometrage + " ...}\n" );
+        System.out.println("Après " + km + "km : " + "Vehicule{... km=" + kilometrage + " ...}\n" );
     }
     public void afficherInfos() {
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", disponible=" + disponible + "}\n");
