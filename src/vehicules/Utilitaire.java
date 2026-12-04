@@ -59,6 +59,10 @@ public class Utilitaire extends Vehicule implements Maintenable {
         }
     }
 
+    public int getKilometrage() {
+        return kilometrage;
+    }
+
     // Verification de la capacite
     public boolean peutTransporter(double poidsKg) {
         return poidsKg >= 0 && poidsKg <= capaciteCharge;

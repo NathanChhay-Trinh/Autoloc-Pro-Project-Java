@@ -20,6 +20,7 @@ public class Moto extends Vehicule {
         return "Moto";
     }
 
+
     @Override public String toString() {
         return super.toString() + String.format(" - %s", necessitePermisA2OuA() ? "Permis A ou A2 nécessaire" : "Permis A ou A2 non nécessaire");
     }

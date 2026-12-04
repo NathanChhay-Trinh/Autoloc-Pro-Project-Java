@@ -3,41 +3,55 @@ package vehicules;
 
 public abstract class Vehicule {
 
-    protected String immatriculation;
+    private String immatriculation;
     protected String marque;
     protected String modele;
-    protected double tarifJournalier;
     protected int kilometrage;
+    protected double tarifJournalier;
     protected EtatVehicule etat;
+    private static int compteurVehicules;
+    public static final String DEVISE = "EUR";
 
     // Constructeur par defaut
     public Vehicule() {
-        this("N/A", "N/A", "N/A", 0.0);
+        System.out.println("Constructeur par défaut appelé\n");
+        immatriculation = "N/A";
+        marque = "N/A";
+        modele = "N/A";
+        etat = EtatVehicule.DISPONIBLE;
+        kilometrage = 0;
+        tarifJournalier = 0.0;
+        compteurVehicules++;
+        afficherInfos();
     }
 
     // Constructeur d'initialisation
     public Vehicule(String immat, String marque,
                     String modele, double tarif) {
-
+        System.out.println("Constructeur d'initialisation appelé\n");
         this.immatriculation = immat;
         this.marque = marque;
         this.modele = modele;
         this.tarifJournalier = tarif;
         this.kilometrage = 0;
         this.etat = EtatVehicule.DISPONIBLE;
+        compteurVehicules++;
     }
 
     // Constructeur de copie
     public Vehicule(Vehicule v) {
+        System.out.println("Constructeur de copie appelé\n");
         this.immatriculation = v.immatriculation;
         this.marque = v.marque;
         this.modele = v.modele;
-        this.tarifJournalier = v.tarifJournalier;
         this.kilometrage = v.kilometrage;
+        this.tarifJournalier = v.tarifJournalier;
         this.etat = v.etat;
+        compteurVehicules++;
+        afficherInfos();
+
     }
 
-    // Getters
     public String getImmatriculation() {
         return immatriculation;
     }
@@ -50,28 +64,37 @@ public abstract class Vehicule {
         return modele;
     }
 
-    public double getTarifJournalier() {
-        return tarifJournalier;
-    }
-
     public int getKilometrage() {
         return kilometrage;
     }
 
-    public EtatVehicule getEtat() {
-        return etat;
+    public double getTarifJournalier() {
+        return tarifJournalier;
     }
 
-    // Setters
+    public static int getCompteurVehicules() {
+        return compteurVehicules;
+    }
+
+    public void setMarque(String mar) {
+        marque = mar;
+    }
+
+    public void setModele(String mo) {
+        modele = mo;
+    }
+
     public void setTarifJournalier(double tarif) {
         if (tarif >= 0) {
             this.tarifJournalier = tarif;
         }
     }
 
-    public void setKilometrage(int kilometrage) {
-        if (kilometrage >= 0) {
-            this.kilometrage = kilometrage;
+    public void setKilometrage(int km) {
+        if (km > 0) {
+            System.out.println("Kilometrage negatif!");
+        } else {
+            kilometrage = km;
         }
     }
 
@@ -79,6 +102,11 @@ public abstract class Vehicule {
         if (etat != null) {
             this.etat = etat;
         }
+    }
+
+    public void rouler(int km) {
+        kilometrage += km;
+        System.out.println("Après " + km + "km : " + "Vehicule{... km=" + kilometrage + " ...}\n");
     }
 
     // Verification de disponibilite
@@ -94,8 +122,12 @@ public abstract class Vehicule {
     // Journalisation des actions
     protected void journaliser(String action) {
         System.out.println(
-                "[Journal] " + immatriculation + " : " + action
+                "[LOG] " + getCategorie() + " : " + action
         );
+    }
+
+    public void afficherInfos() {
+        System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", état=" + etat + "}\n");
     }
 
     // Affichage des informations
@@ -110,5 +142,20 @@ public abstract class Vehicule {
                 kilometrage,
                 etat
         );
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Vehicule autre = (Vehicule) obj;
+
+        return this.immatriculation.equals(autre.immatriculation);
+    }
+
+    @Override
+    public int hashCode() {
+        return immatriculation.hashCode();
     }
 }

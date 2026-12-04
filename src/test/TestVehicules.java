@@ -13,19 +13,18 @@ public class TestVehicules {
     public static void main(String[] args) {
 
         System.out.println("=== TEST ETAPE 1 : VEHICULES ===");
-        Vehicule v1 = new Vehicule();
+        Voiture v1 = new Voiture();
         Scanner sc = new Scanner(System.in);
         System.out.print("Entrez la marque : ");
         String marque = sc.nextLine();
 
         System.out.print("Entrez le modele : ");
         String modele = sc.nextLine();
-        Vehicule v2 = new Vehicule("AB-123-CD",marque, modele,  35.0);
-        Vehicule v3 = new Vehicule(v2);
+        Vehicule v2 = new Voiture("AB-123-CD",marque, modele,  35.0, 5, "Diesel", true);
         v2.rouler(250);
 
         System.out.println("=== TEST ETAPE 2 : VEHICULES ===");
-        Vehicule v4 = new Vehicule("AB-123-CD",marque, modele,  35.0);
+        Moto v4 = new Moto("AB-123-CD",marque, modele,  35.0, 4);
         System.out.println(v3 == v4);
         System.out.println(v3.equals(v4));
         System.out.println(Vehicule.getCompteurVehicules()+" véhicules ont été créés.");
