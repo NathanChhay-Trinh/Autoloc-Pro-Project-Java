@@ -1,6 +1,6 @@
 package vehicules;
 import java.util.Scanner;
-public class Vehicule {
+public abstract class Vehicule {
     private String  immatriculation;
     protected String marque;
     protected String modele;
@@ -88,6 +88,14 @@ public class Vehicule {
     public void afficherInfos() {
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", disponible=" + disponible + "}\n");
     }
+
+    public abstract double calculerTarifLocation(int nbJours);
+
+    public abstract String getCategorie();
+
+    protected void journaliser(String action) {
+        System.out.println("[LOG] " + immatriculation + " : " + action);
+    };
 
     @Override
     public String toString() {
