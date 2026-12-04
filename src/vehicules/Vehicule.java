@@ -94,7 +94,7 @@ public abstract class Vehicule {
     public abstract String getCategorie();
 
     protected void journaliser(String action) {
-        System.out.println("[LOG] " + immatriculation + " : " + action);
+        System.out.println("[LOG] " + getCategorie() + " : " + action);
     };
 
     @Override
