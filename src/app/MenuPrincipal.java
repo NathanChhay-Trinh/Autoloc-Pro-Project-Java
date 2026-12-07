@@ -8,6 +8,7 @@ import clients.Particulier;
 
 public class MenuPrincipal {
     public static void main(String[] args) {
+        // jeu de données de démonstration
         AgenceLocation agence = new AgenceLocation(10, 10, 10);
         Particulier particulier = new Particulier(
                 "Dupont",
@@ -109,20 +110,26 @@ public class MenuPrincipal {
             choix = sc.nextInt();
             sc.nextLine();
             switch (choix) {
+                // Ajouter un véhicule
                 case 1:
                     Vehicule v;
+
                     System.out.println("Voulez-vous ajoutez : ");
                     System.out.println("1 - Voiture");
                     System.out.println("2 - Moto");
                     System.out.println("3 - Utilitaire");
                     int type = sc.nextInt();
                     sc.nextLine();
+
                     System.out.println("Veuillez saisir l'immatriculation");
                     String immatriculation = sc.nextLine();
+
                     System.out.println("Veuillez saisir la marque");
                     String marque = sc.nextLine();
+
                     System.out.println("Veuillez saisir le modele");
                     String modele = sc.nextLine();
+
                     System.out.println("Veuillez saisir le tarif journalier");
                     double tarif = sc.nextDouble();
                     sc.nextLine();
@@ -131,17 +138,19 @@ public class MenuPrincipal {
                             System.out.println("Veuillez saisir le nombre de places");
                             int places = sc.nextInt();
                             sc.nextLine();
+
                             System.out.println("Veuillez saisir le type de carburant");
                             String carburant = sc.nextLine();
-                            System.out.println("Boite auto?");
-                            boolean auto = sc.nextBoolean();
-                            sc.nextLine();
-                            System.out.println("Est ce une voiture de luxe? y or n");
-                            String luxe = sc.nextLine();
-                            if (luxe.equalsIgnoreCase("y")) {
-                                System.out.println("Y a t il un chauffeur?");
-                                boolean chauffeur = sc.nextBoolean();
-                                sc.nextLine();
+
+                            System.out.println("Boite auto? (y/n)");
+                            boolean auto = sc.nextLine().equalsIgnoreCase("y");
+
+                            System.out.println("Est ce une voiture de luxe? (y/n)");
+                            boolean luxe = sc.nextLine().equalsIgnoreCase("y");
+                            if (luxe) {
+                                System.out.println("Y a t il un chauffeur? (y/n)");
+                                boolean chauffeur = sc.nextLine().equalsIgnoreCase("y");
+
                                 System.out.println("Combien d'option");
                                 int nbOptions = sc.nextInt();
                                 sc.nextLine();
@@ -178,48 +187,116 @@ public class MenuPrincipal {
                     }
 
                     break;
+                    // Ajouter un client
                 case 2:
+                    Client c;
+
+                    System.out.println("Voulez-vous ajouter :");
+                    System.out.println("1 - Particulier");
+                    System.out.println("2 - Entreprise");
+
+                    int typeClient = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Veuillez saisir le nom");
+                    String nom = sc.nextLine();
+
+                    System.out.println("Veuillez saisir le prénom");
+                    String prenom = sc.nextLine();
+
+                    System.out.println("Veuillez saisir le numéro de permis");
+                    String numeroPermis = sc.nextLine();
+
+                    System.out.println("Veuillez saisir le téléphone");
+                    String telephone = sc.nextLine();
+
+                    System.out.println("Veuillez saisir l'année de naissance");
+                    int anneeNaissance = sc.nextInt();
+                    sc.nextLine();
+
+                    switch (typeClient) {
+
+                        case 1:
+                            System.out.println("Assuré depuis plus d'un an ? (y/n)");
+                            boolean assurePlusUnAn =
+                                    sc.nextLine().equalsIgnoreCase("y");
+
+                            c = new Particulier(nom, prenom, numeroPermis, telephone, anneeNaissance, assurePlusUnAn);
+
+                            agence.ajouterClient(c);
+                            break;
+
+                        case 2:
+                            System.out.println("Veuillez saisir la raison sociale");
+                            String raisonSociale = sc.nextLine();
+
+                            System.out.println("Veuillez saisir le numéro SIRET");
+                            String siret = sc.nextLine();
+
+                            c = new Entreprise(nom, prenom, numeroPermis, telephone, anneeNaissance, raisonSociale, siret);
+
+                            agence.ajouterClient(c);
+                            break;
+
+                        default:
+                            System.out.println("Type de client invalide");
+                    }
 
                     break;
+                    // Louer un véhicule
                 case 3:
                     System.out.println("Veuillez saisir le client (numéro de permis)");
                     String numeropermis = sc.nextLine();
-                    Client c = agence.rechercherClientParPermis(numeropermis);
+
+                    Client cLouer = agence.rechercherClientParPermis(numeropermis);
+
                     System.out.println("Veuillez saisir le véhicule (immatriculation)");
                     String immat = sc.nextLine();
+
                     Vehicule vLouer = agence.rechercherParImmatriculation(immat);
+
                     System.out.println("Veuillez saisir la date de debut");
                     int dateDebut = sc.nextInt();
                     sc.nextLine();
+
                     System.out.println("Veuillez saisir la duree");
                     int duree = sc.nextInt();
-                    if (c != null && vLouer != null) agence.louerVehicule(c, vLouer, dateDebut, duree);
+                    sc.nextLine();
+                    if (cLouer != null && vLouer != null) agence.louerVehicule(cLouer, vLouer, dateDebut, duree);
                     break;
+                    // Libérer un véhicule
                 case 4:
                     System.out.println("Veuillez saisir le véhicule (immatriculation)");
                     String immatLiberer = sc.nextLine();
                     agence.retournerVehicule(immatLiberer);
                     break;
+                    // Afficher la flotte
                 case 5:
                     agence.afficherFlotte();
                     break;
+                    // Afficher les véhicules disponibles
                 case 6:
                     agence.afficherVehiculesDisponibles();
                     break;
+                    // Afficher les véhicules à entretenir
                 case 7:
                     agence.afficherVehiculesAEntretenir();
                     break;
+                    // Effectuer un entretien
                 case 8:
                     System.out.println("Veuillez saisir le véhicule (immatriculation)");
                     String immatEntretenir = sc.nextLine();
                     agence.effectuerEntretien(immatEntretenir);
                     break;
+                    // Afficher les statistiques
                 case 9:
                     agence.afficherStatistiques();
                     break;
+                    // Afficher le catalogue par catégorie
                 case 10:
                     agence.afficherCatalogueParCategorie();
                     break;
+                    // Fermer l'application
                 case 0:
                     System.out.println("Au revoir !");
                     break;

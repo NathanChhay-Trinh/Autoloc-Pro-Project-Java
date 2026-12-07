@@ -8,7 +8,7 @@ public class ContratLocation {
     private int dateDebut;
     private int dureeJours;
     private boolean cloture;
-
+    // Constructeur
     public ContratLocation(Client c, Vehicule v, int dateDebut, int dureeJours) {
         client = c;
         vehicule = v;
@@ -56,10 +56,12 @@ public class ContratLocation {
         this.cloture = cloture;
     }
 
+    // Calculer le montant total
     public double calculerMontantTotal(){
         return vehicule.calculerTarifLocation(dureeJours) * (1 - client.calculerRemise());
     }
 
+    // Clôturer un contrat
     public void cloturerContrat() {
         vehicule.libererReservation();
         cloture = true;

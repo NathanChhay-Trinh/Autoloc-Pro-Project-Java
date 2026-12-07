@@ -8,9 +8,9 @@ public class VehiculeLuxe extends Voiture {
 
     private boolean chauffeurInclus;
     private String[] options;
-
-    public VehiculeLuxe() {}
     // Constructeur
+    public VehiculeLuxe() {}
+
     public VehiculeLuxe(String immat, String marque,
                         String modele, double tarif,
                         int places, String carburant,
@@ -30,13 +30,16 @@ public class VehiculeLuxe extends Voiture {
         this.options = v.options;
     }
 
+    // Getters
     public boolean getChaufferInclus() {return chauffeurInclus;}
 
     public String getOptions() {return Arrays.toString(options);};
 
+    // Setters
     public void setChauffeurInclus(boolean chauffeurInclus) {this.chauffeurInclus = chauffeurInclus;}
 
     public void setOptions(String[] options) {this.options = options;}
+
     // Calcul du tarif de location
     @Override
     public double calculerTarifLocation(int nbJours) {

@@ -6,7 +6,7 @@ public class Voiture extends Vehicule implements Maintenable{
     private String typeCarburant;
     private boolean boiteAutomatique;
     private int kmProchainEntretien = Maintenable.KM_ENTRE_ENTRETIENS;
-
+    // Constructeur
     public Voiture() {}
 
     public Voiture(String immat, String marque, String modele, double tarif, int places, String carburant, boolean auto) {
@@ -39,14 +39,14 @@ public class Voiture extends Vehicule implements Maintenable{
     public void setTypeCarburant(String carburant) {typeCarburant = carburant;}
 
     public void setBoiteAutomatique(boolean boiteAutomatique) {this.boiteAutomatique = boiteAutomatique;}
-
+    // Calculer la tarification
     public double calculerTarifLocation(int nbJours) {
         if (nbJours > 7) {
             return 0.9 * tarifJournalier * nbJours;
         }
         return tarifJournalier * nbJours;
     }
-
+    // Avoir la catégorie du véhicule
     public String getCategorie() {
         return "Voiture";
     }
@@ -57,11 +57,13 @@ public class Voiture extends Vehicule implements Maintenable{
         }
     }
 
+    // Vérifier si le véhicule a besoin d'un entretien
     @Override
     public boolean necessiteEntretien() {
         return kilometrage >= kmProchainEntretien;
     }
 
+    // Effectuer l'entretien
     @Override
     public void effectuerEntretien() {
 

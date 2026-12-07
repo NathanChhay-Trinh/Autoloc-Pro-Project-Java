@@ -17,8 +17,6 @@ public abstract class Vehicule implements Assurable, Reservable {
     private double franchise;
     boolean estAssure;
 
-
-
     // Constructeur par defaut
     public Vehicule() {
         System.out.println("Constructeur par défaut appelé\n");
@@ -57,7 +55,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         afficherInfos();
 
     }
-
+    //Getters
     public String getImmatriculation() {
         return immatriculation;
     }
@@ -85,7 +83,7 @@ public abstract class Vehicule implements Assurable, Reservable {
     public EtatVehicule getEtat(){return etat;};
 
 
-
+    //Setters
     public void setMarque(String mar) {
         marque = mar;
     }
@@ -115,6 +113,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         }
     }
 
+    //Augmenter le kilometrage
     public void rouler(int km) {
         kilometrage += km;
         System.out.println("Après " + km + "km : " + "Vehicule{... km=" + kilometrage + " ...}\n");
@@ -137,30 +136,38 @@ public abstract class Vehicule implements Assurable, Reservable {
         );
     }
 
+    // Afficher les infos du véhicule
     public void afficherInfos() {
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", état=" + etat + "}\n");
     }
+
+    // Calculer la prime d'assurance
     @Override
     public double calculerPrimeAssurance() {
         return Assurable.TAUX_BASE_ASSURANCE * tarifJournalier;
     }
 
+    // Souscrire à une assurance
     @Override
     public void  souscrireAssurance(double montantFranchise) {
         franchise = montantFranchise;
         estAssure = true;
     }
 
+    //Vérifier que le véhicule est assuré
     @Override
      public boolean estAssure() {
         return estAssure;
 
     }
 
+    //Vérifier que le véhicule est disponible pour la réservation
     @Override
     public boolean estDisponiblePourReservation() {
         return etat == EtatVehicule.DISPONIBLE;
     }
+
+    // Réserver le véhicule
     @Override
     public  void reserver(Client client,int dureeJours) {
         if (etat == EtatVehicule.LOUE || etat == EtatVehicule.EN_MAINTENANCE) {
@@ -174,6 +181,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         }
     }
 
+    // Libérer la réservation
     @Override
     public void libererReservation() {
         setEtat(EtatVehicule.DISPONIBLE);
