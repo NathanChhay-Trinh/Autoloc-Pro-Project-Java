@@ -1,6 +1,11 @@
 package vehicules;
 import interfaces.Maintenable;
-
+/**
+ * Représente une moto de location.
+ * Une moto est caractérisée par sa cylindrée.
+ *
+ *
+ */
 public class Moto extends Vehicule implements Maintenable{
     private int cylindree;
     private int kmProchainEntretien = Maintenable.KM_ENTRE_ENTRETIENS;

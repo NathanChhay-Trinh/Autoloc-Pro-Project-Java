@@ -3,7 +3,14 @@ package vehicules;
 import interfaces.Assurable;
 import interfaces.Reservable;
 import clients.Client;
-
+/**
+ * Représente un véhicule louable par l'agence.
+ * Cette classe contient les informations communes à tous
+ * les véhicules ainsi que les fonctionnalités de réservation,
+ * de location et d'entretien.
+ *
+ *
+ */
 public abstract class Vehicule implements Assurable, Reservable {
 
     private String immatriculation;

@@ -1,5 +1,10 @@
 package clients;
-
+/**
+ * Représente un client de l'agence.
+ * Cette classe regroupe les informations communes à tous les clients.
+ *
+ *
+ */
 // Classe représentant un client
 public class Client {
 

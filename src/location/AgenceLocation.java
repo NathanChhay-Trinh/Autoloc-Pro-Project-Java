@@ -9,7 +9,13 @@ import vehicules.Utilitaire;
 import vehicules.VehiculeLuxe;
 import vehicules.EtatVehicule;
 import interfaces.Maintenable;
-
+/**
+ * Gère l'ensemble des clients, véhicules et contrats
+ * de l'agence de location.
+ * Cette classe constitue le cœur de l'application.
+ *
+ *
+ */
 public class AgenceLocation {
 
     // Tableaux et compteurs

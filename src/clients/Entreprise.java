@@ -1,5 +1,12 @@
 package clients;
 
+/**
+ * Représente un client professionnel.
+ * Une entreprise est identifiée par sa raison sociale
+ * et son numéro SIRET.
+ *
+ *
+ */
 // Classe représentant une entreprise
 public class Entreprise extends Client {
 

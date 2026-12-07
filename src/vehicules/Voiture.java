@@ -1,6 +1,12 @@
 package vehicules;
 import interfaces.Maintenable;
-
+/**
+ * Représente une voiture de location.
+ * Une voiture possède un nombre de places, un type de carburant
+ * et peut être équipée d'une boîte automatique.
+ *
+ *
+ */
 public class Voiture extends Vehicule implements Maintenable{
     private int nombrePlaces;
     private String typeCarburant;

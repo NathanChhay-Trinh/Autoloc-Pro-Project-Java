@@ -3,7 +3,13 @@ package vehicules;
 
 import java.lang.reflect.Array;
 import java.util.Arrays;
-
+/**
+ * Représente un véhicule de luxe.
+ * Un véhicule de luxe peut inclure un chauffeur et des options
+ * supplémentaires telles que GPS, sièges cuir ou toit ouvrant.
+ *
+ *
+ */
 public class VehiculeLuxe extends Voiture {
 
     private boolean chauffeurInclus;

@@ -4,7 +4,11 @@ package vehicules;
 import interfaces.Maintenable;
 
 /**
- * Classe representant un vehicule utilitaire.
+ * Représente un véhicule utilitaire destiné au transport
+ * de marchandises.
+ * Il possède un volume de chargement et une capacité maximale.
+ *
+ *
  */
 public class Utilitaire extends Vehicule implements Maintenable {
 

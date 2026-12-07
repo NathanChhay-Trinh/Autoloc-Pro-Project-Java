@@ -5,6 +5,13 @@ import vehicules.*;
 import clients.Client;
 import clients.Entreprise;
 import clients.Particulier;
+/**
+ * Point d'entrée de l'application.
+ * Cette classe affiche les menus et permet à l'utilisateur
+ * d'interagir avec l'agence de location.
+ *
+ *
+ */
 
 public class MenuPrincipal {
     public static void main(String[] args) {

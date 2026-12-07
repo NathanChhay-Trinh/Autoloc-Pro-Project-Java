@@ -1,7 +1,13 @@
 package location;
 import clients.Client;
 import vehicules.Vehicule;
-
+/**
+ * Représente un contrat de location entre un client
+ * et un véhicule pour une période déterminée.
+ * Un contrat peut être clôturé lors de la restitution du véhicule.
+ *
+ *
+ */
 public class ContratLocation {
     private Client client;
     private Vehicule vehicule;

@@ -1,5 +1,11 @@
 package clients;
-
+/**
+ * Représente un client particulier.
+ * Un particulier peut bénéficier d'une remise selon son ancienneté
+ * d'assurance.
+ *
+ *
+ */
 // Classe représentant un particulier
 public class Particulier extends Client {
 
