@@ -82,6 +82,8 @@ public abstract class Vehicule implements Assurable, Reservable {
         return compteurVehicules;
     }
 
+    public EtatVehicule getEtat(){return etat;};
+
 
 
     public void setMarque(String mar) {

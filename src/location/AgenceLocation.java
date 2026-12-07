@@ -175,7 +175,7 @@ public class AgenceLocation {
             ContratLocation contrat = contrats[i];
 
             if (contrat.getVehicule().equals(v)
-                    && !contrat.estCloture()) {
+                    && !contrat.isCloture()) {
 
                 contrat.cloturerContrat();
                 System.out.println("Véhicule retourné avec succès.");
@@ -194,7 +194,7 @@ public class AgenceLocation {
         int nbAEntretenir = 0;
 
         for (int i = 0; i < nbContrats; i++) {
-            if (contrats[i].estCloture()) {
+            if (contrats[i].isCloture()) {
                 chiffreAffaires += contrats[i].calculerMontantTotal();
             }
         }
