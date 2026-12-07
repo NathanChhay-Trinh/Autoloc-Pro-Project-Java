@@ -170,7 +170,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         else {
             setEtat(EtatVehicule.LOUE);
 
-            System.out.println("Le véhicule a été loué à " + client.getNom() + client.getPrenom() + " pendant " + dureeJours + " jours.");
+            System.out.println("Le véhicule a été loué à " + client.getNom() + " " + client.getPrenom() + " pendant " + dureeJours + " jours.");
         }
     }
 

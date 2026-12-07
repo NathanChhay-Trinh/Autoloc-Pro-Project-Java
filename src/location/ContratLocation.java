@@ -10,9 +10,9 @@ public class ContratLocation {
     private boolean cloture;
 
     public ContratLocation(Client c, Vehicule v, int dateDebut, int dureeJours) {
-        vehicule.reserver(c, dureeJours);
         client = c;
         vehicule = v;
+        vehicule.reserver(c, dureeJours);
         this.dateDebut = dateDebut;
         this.dureeJours = dureeJours;
     }
