@@ -1,14 +1,20 @@
 package clients;
 
+// Classe représentant un client
 public class Client {
+
+    // Informations du client
     protected String nom;
     protected String prenom;
     protected String numeroPermis;
     protected String telephone;
     protected int anneeNaissance;
+
+    // Compteur des clients
     private static int compteurClients = 0;
 
-    public Client(){
+    // Constructeur par défaut
+    public Client() {
         nom = "N/A";
         prenom = "N/A";
         numeroPermis = "N/A";
@@ -16,7 +22,9 @@ public class Client {
         anneeNaissance = 2000;
         System.out.println("\nConstructeur par défaut Client appelé");
     }
-    public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance){
+
+    // Constructeur avec paramètres
+    public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance) {
         this.nom = nom;
         this.prenom = prenom;
         this.numeroPermis = numeroPermis;
@@ -25,7 +33,9 @@ public class Client {
         compteurClients++;
         System.out.println("\nConstructeur d'initialisation Client appelé");
     }
-    public Client(Client c){
+
+    // Constructeur de copie
+    public Client(Client c) {
         nom = c.nom;
         prenom = c.prenom;
         numeroPermis = c.numeroPermis;
@@ -33,53 +43,68 @@ public class Client {
         anneeNaissance = c.anneeNaissance;
         System.out.println("\nConstructeur de copie Client appelé");
     }
-    public int calculerAge(int anneeCourante){
+
+    // Calcule l'âge
+    public int calculerAge(int anneeCourante) {
         return anneeCourante - anneeNaissance;
     }
 
+    // Retourne le nom
     public String getNom() {
         return nom;
     }
 
+    // Modifie le nom
     public void setNom(String nom) {
         this.nom = nom;
     }
 
+    // Retourne le prénom
     public String getPrenom() {
         return prenom;
     }
 
+    // Modifie le prénom
     public void setPrenom(String prenom) {
         this.prenom = prenom;
     }
 
+    // Retourne le permis
     public String getNumeroPermis() {
         return numeroPermis;
     }
 
+    // Retourne le téléphone
     public String getTelephone() {
         return telephone;
     }
 
+    // Modifie le téléphone
     public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
 
+    // Retourne l'année
     public int getAnneeNaissance() {
         return anneeNaissance;
     }
 
+    // Modifie l'année
     public void setAnneeNaissance(int anneeNaissance) {
         this.anneeNaissance = anneeNaissance;
     }
+
+    // Retourne le compteur
     public static int getCompteurClients() {
         return compteurClients;
     }
 
+    // Calcule la remise
     public double calculerRemise() {
         return 0.0;
     }
 
+    // Affiche les informations
     @Override
     public String toString() {
         return "Client : nom=" + nom + ", prenom=" + prenom
@@ -88,6 +113,7 @@ public class Client {
                 + ", anneeNaissance=" + anneeNaissance;
     }
 
+    // Compare deux clients
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -96,9 +122,9 @@ public class Client {
         return this.numeroPermis.equals(autre.numeroPermis);
     }
 
+    // Génère un code
     @Override
     public int hashCode() {
         return numeroPermis.hashCode();
     }
-
 }

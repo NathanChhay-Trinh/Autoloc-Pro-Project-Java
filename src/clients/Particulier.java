@@ -1,9 +1,13 @@
 package clients;
 
-public class Particulier extends Client{
+// Classe représentant un particulier
+public class Particulier extends Client {
+
+    // Indique l'ancienneté d'assurance
     private boolean estAssurePlusUnAn;
 
-    public Particulier(){
+    // Constructeur par défaut
+    public Particulier() {
         nom = "N/A";
         prenom = "N/A";
         numeroPermis = "N/A";
@@ -11,17 +15,31 @@ public class Particulier extends Client{
         anneeNaissance = 2000;
         estAssurePlusUnAn = false;
     }
+
+    // Constructeur avec paramètres
     public Particulier(String nom, String prenom, String numeroPermis, String telephone,
-                       int anneeNaissance, boolean estAssurePlusUnAn){
+                       int anneeNaissance, boolean estAssurePlusUnAn) {
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
         this.estAssurePlusUnAn = estAssurePlusUnAn;
     }
-    public boolean getEstAssurePlusUnAn() {return estAssurePlusUnAn;}
-    public void setEstAssurePlusUnAn(boolean estAssurePlusUnAn){this.estAssurePlusUnAn = estAssurePlusUnAn;}
 
+    // Retourne l'ancienneté
+    public boolean getEstAssurePlusUnAn() {
+        return estAssurePlusUnAn;
+    }
+
+    // Modifie l'ancienneté
+    public void setEstAssurePlusUnAn(boolean estAssurePlusUnAn) {
+        this.estAssurePlusUnAn = estAssurePlusUnAn;
+    }
+
+    // Applique une remise
     @Override
-    public double calculerRemise() { return 0.05; }
+    public double calculerRemise() {
+        return 0.05;
+    }
 
+    // Affiche les informations
     @Override
     public String toString() {
         return super.toString() + ", Particulier estAssurePlusUnAn=" + estAssurePlusUnAn;
