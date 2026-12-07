@@ -1,7 +1,10 @@
 
 package vehicules;
+import interfaces.Assurable;
+import interfaces.Reservable;
+import clients.Client;
 
-public abstract class Vehicule {
+public abstract class Vehicule implements Assurable, Reservable {
 
     private String immatriculation;
     protected String marque;
@@ -11,6 +14,8 @@ public abstract class Vehicule {
     protected EtatVehicule etat;
     private static int compteurVehicules;
     public static final String DEVISE = "EUR";
+    private double franchise;
+    boolean estAssure;
 
     // Constructeur par defaut
     public Vehicule() {
@@ -26,8 +31,7 @@ public abstract class Vehicule {
     }
 
     // Constructeur d'initialisation
-    public Vehicule(String immat, String marque,
-                    String modele, double tarif) {
+    public Vehicule(String immat, String marque, String modele, double tarif) {
         System.out.println("Constructeur d'initialisation appelé\n");
         this.immatriculation = immat;
         this.marque = marque;
@@ -85,13 +89,14 @@ public abstract class Vehicule {
     }
 
     public void setTarifJournalier(double tarif) {
-        if (tarif >= 0) {
-            this.tarifJournalier = tarif;
-        }
+        if (tarif < 0) {
+            System.out.println("Tarif invalide, veuillez entrer une valeur non négative!");
+
+        }this.tarifJournalier = tarif;
     }
 
     public void setKilometrage(int km) {
-        if (km > 0) {
+        if (km < 0) {
             System.out.println("Kilometrage negatif!");
         } else {
             kilometrage = km;
@@ -128,6 +133,43 @@ public abstract class Vehicule {
 
     public void afficherInfos() {
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", état=" + etat + "}\n");
+    }
+    @Override
+    public double calculerPrimeAssurance() {
+        return Assurable.TAUX_BASE_ASSURANCE * tarifJournalier;
+    }
+
+    @Override
+    public void  souscrireAssurance(double montantFranchise) {
+        franchise = montantFranchise;
+        estAssure = true;
+    }
+
+    @Override
+     public boolean estAssure() {
+        return estAssure;
+
+    }
+
+    @Override
+    public boolean estDisponiblePourReservation() {
+        return etat == EtatVehicule.DISPONIBLE;
+    }
+    @Override
+    public  void reserver(Client client,int dureeJours) {
+        if (etat == EtatVehicule.LOUE || etat == EtatVehicule.EN_MAINTENANCE) {
+
+            System.out.println("Le véhicule ne peut pas être loué car il n'est pas disponible!");
+        }
+        else {
+            setEtat(EtatVehicule.LOUE);
+            System.out.println("Le véhicule a été loué à " + client.getNom() + client.getPrenom() + " pendant " + dureeJours + " jours.");
+        }
+    }
+
+    @Override
+    public void libererReservation() {
+        setEtat(EtatVehicule.DISPONIBLE);
     }
 
     // Affichage des informations

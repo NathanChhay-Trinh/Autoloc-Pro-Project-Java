@@ -8,6 +8,7 @@ public class VehiculeLuxe extends Voiture {
     private boolean chauffeurInclus;
     private String[] options;
 
+    public VehiculeLuxe() {}
     // Constructeur
     public VehiculeLuxe(String immat, String marque,
                         String modele, double tarif,
@@ -20,6 +21,12 @@ public class VehiculeLuxe extends Voiture {
 
         this.chauffeurInclus = chauffeur;
         this.options = options;
+    }
+
+    protected VehiculeLuxe(VehiculeLuxe v){
+        super(v);
+        this.chauffeurInclus = v.chauffeurInclus;
+        this.options = v.options;
     }
 
     // Calcul du tarif de location

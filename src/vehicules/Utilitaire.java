@@ -13,26 +13,22 @@ public class Utilitaire extends Vehicule implements Maintenable {
     private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
     // Constructeur par defaut
-    public Utilitaire() {
-        this("N/A", "N/A", "N/A", 0.0, 0.0, 0.0);
-    }
+    public Utilitaire() {}
 
     // Constructeur d'initialisation
-    public Utilitaire(String immat, String marque,
-                      String modele, double tarif,
-                      double volume, double capacite) {
+    public Utilitaire(String immat, String marque, String modele, double tarif, double volume, double capacite) {
 
         super(immat, marque, modele, tarif);
         this.volumeChargement = volume;
         this.capaciteCharge = capacite;
+
     }
 
     // Constructeur de copie
-    public Utilitaire(Utilitaire u) {
-        this(u.getImmatriculation(), u.getMarque(),
-                u.getModele(), u.getTarifJournalier(),
-                u.volumeChargement, u.capaciteCharge);
-
+    protected Utilitaire(Utilitaire u) {
+        super(u);
+        this.capaciteCharge = u.capaciteCharge;
+        this.volumeChargement = u.volumeChargement;
         this.kmProchainEntretien = u.kmProchainEntretien;
         setKilometrage(u.getKilometrage());
     }
