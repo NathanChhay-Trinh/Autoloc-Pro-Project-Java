@@ -55,8 +55,8 @@ public class Utilitaire extends Vehicule implements Maintenable {
         }
     }
 
-    public int getKilometrage() {
-        return kilometrage;
+    public int getKmProchainEntretien() {
+        return kmProchainEntretien;
     }
 
     // Verification de la capacite

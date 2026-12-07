@@ -18,6 +18,12 @@ public class Moto extends Vehicule implements Maintenable{
         kmProchainEntretien = m.kmProchainEntretien;
     }
 
+    public int getCylyndree() {return cylindree;}
+
+    public int getKmProchainEntretien() {return kmProchainEntretien;}
+
+    public void setCylindree(int cylindree) {this.cylindree = cylindree;}
+
     public boolean necessitePermisA2OuA() {
         return cylindree > 125;
     }

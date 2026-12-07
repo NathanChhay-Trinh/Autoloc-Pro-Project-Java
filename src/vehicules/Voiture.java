@@ -24,6 +24,22 @@ public class Voiture extends Vehicule implements Maintenable{
         this.kmProchainEntretien = v.kmProchainEntretien;
     }
 
+    //Getters
+    public int getNombrePlaces() {return nombrePlaces;}
+
+    public String getTypeCarburant() {return typeCarburant;}
+
+    public boolean getBoiteAutomatique() {return boiteAutomatique;}
+
+    public int getKmProchainEntretien() {return kmProchainEntretien;}
+
+    //Setters
+    public void setNombrePlaces(int nombrePlaces) {this.nombrePlaces = nombrePlaces;}
+
+    public void setTypeCarburant(String carburant) {typeCarburant = carburant;}
+
+    public void setBoiteAutomatique(boolean boiteAutomatique) {this.boiteAutomatique = boiteAutomatique;}
+
     public double calculerTarifLocation(int nbJours) {
         if (nbJours > 7) {
             return 0.9 * tarifJournalier * nbJours;

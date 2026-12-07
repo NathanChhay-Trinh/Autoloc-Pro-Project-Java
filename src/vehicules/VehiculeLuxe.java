@@ -1,6 +1,7 @@
 
 package vehicules;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
 
 public class VehiculeLuxe extends Voiture {
@@ -29,6 +30,13 @@ public class VehiculeLuxe extends Voiture {
         this.options = v.options;
     }
 
+    public boolean getChaufferInclus() {return chauffeurInclus;}
+
+    public String getOptions() {return Arrays.toString(options);};
+
+    public void setChauffeurInclus(boolean chauffeurInclus) {this.chauffeurInclus = chauffeurInclus;}
+
+    public void setOptions(String[] options) {this.options = options;}
     // Calcul du tarif de location
     @Override
     public double calculerTarifLocation(int nbJours) {

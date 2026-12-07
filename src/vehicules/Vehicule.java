@@ -17,6 +17,8 @@ public abstract class Vehicule implements Assurable, Reservable {
     private double franchise;
     boolean estAssure;
 
+
+
     // Constructeur par defaut
     public Vehicule() {
         System.out.println("Constructeur par défaut appelé\n");
@@ -79,6 +81,8 @@ public abstract class Vehicule implements Assurable, Reservable {
     public static int getCompteurVehicules() {
         return compteurVehicules;
     }
+
+
 
     public void setMarque(String mar) {
         marque = mar;
@@ -163,6 +167,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         }
         else {
             setEtat(EtatVehicule.LOUE);
+
             System.out.println("Le véhicule a été loué à " + client.getNom() + client.getPrenom() + " pendant " + dureeJours + " jours.");
         }
     }
